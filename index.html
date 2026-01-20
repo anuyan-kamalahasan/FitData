@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- Declares this document as an HTML5 document -->
+
+<html lang="en">
+<!-- Sets the language of the page to English -->
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Sets character encoding to UTF-8 for proper text rendering -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Ensures the page is responsive on all devices -->
+
+  <title>DataFit - Multi Calculator</title>
+  <!-- Sets the title of the page shown on the browser tab -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Links the external CSS file to style the page -->
+</head>
+
+<body>
+  <!-- Body contains all the visible content on the webpage -->
+
+  <div class="container">
+    <!-- Main container to center and style content -->
+
+    <h1>DataFit Multi Calculator</h1>
+    <!-- Page header title -->
+
+    <div class="button-group">
+      <!-- Group of navigation buttons for switching between calculators -->
+
+      <button type="button" class="calc-btn active" data-target="bmi">BMI Calculator</button>
+      <!-- Button to activate the BMI calculator -->
+
+      <button type="button" class="calc-btn" data-target="bodyFat">Body Fat % Calculator</button>
+      <!-- Button to activate the Body Fat % calculator -->
+
+      <button type="button" class="calc-btn" data-target="calorieDeficit">Calories Deficit</button>
+      <!-- Button to activate the Calorie Deficit calculator -->
+
+      <button type="button" class="calc-btn" data-target="calorieSurplus">Calories Surplus</button>
+      <!-- Button to activate the Calorie Surplus calculator -->
+    </div>
+
+    <!-- BMI Form -->
+    <form id="bmiForm" class="active">
+      <!-- BMI calculator form; initially visible due to 'active' class -->
+
+      <label for="weight">Weight (kg):</label>
+      <!-- Label for weight input -->
+      <input type="number" id="weight" placeholder="e.g. 70" required min="1" step="any" />
+      <!-- Number input for weight -->
+
+      <label for="height">Height (cm):</label>
+      <!-- Label for height input -->
+      <input type="number" id="height" placeholder="e.g. 175" required min="1" step="any" />
+      <!-- Number input for height -->
+
+      <button type="submit">Calculate BMI</button>
+      <!-- Submit button to calculate BMI -->
+
+      <div class="result" id="bmiResult"></div>
+      <!-- Area to display the BMI result -->
+    </form>
+
+    <!-- Body Fat % Form -->
+    <form id="bodyFatForm">
+      <!-- Form for calculating body fat percentage -->
+
+      <label for="bfWeight">Weight (kg):</label>
+      <input type="number" id="bfWeight" placeholder="e.g. 70" required min="1" step="any" />
+
+      <label for="bfWaist">Waist Circumference (cm):</label>
+      <input type="number" id="bfWaist" placeholder="e.g. 80" required min="1" step="any" />
+
+      <label for="bfNeck">Neck Circumference (cm):</label>
+      <input type="number" id="bfNeck" placeholder="e.g. 40" required min="1" step="any" />
+
+      <label for="bfHeight">Height (cm):</label>
+      <input type="number" id="bfHeight" placeholder="e.g. 175" required min="1" step="any" />
+
+      <button type="submit">Calculate Body Fat %</button>
+      <!-- Button to calculate and submit body fat % -->
+
+      <div class="result" id="bodyFatResult"></div>
+      <!-- Area to display the body fat result -->
+    </form>
+
+    <!-- Calories Calculator (TDEE) -->
+    <form id="calorieDeficitForm">
+      <!-- Form to calculate daily calories for a deficit plan -->
+
+    <!-- Weight Input -->
+<label for="cdWeight">Weight:</label>
+<div>
+  <input type="number" id="cdWeight" placeholder="e.g. 70" required min="1" step="any" />
+  <div class="unit-toggle">
+    <button type="button" id="cdWeightKgBtn" class="unit-btn">kg</button>
+    <button type="button" id="cdWeightLbsBtn" class="unit-btn">lbs</button>
+  </div>
+</div>
+
+<!-- Height Input -->
+<label for="cdHeight">Height:</label>
+<div>
+  <input type="number" id="cdHeight" placeholder="e.g. 175" required min="1" step="any" />
+  <div class="unit-toggle">
+    <button type="button" id="cdHeightCmBtn" class="unit-btn active">cm</button>
+    <button type="button" id="cdHeightMBtn" class="unit-btn">m</button>
+  </div>
+</div>
+
+      <label for="cdAge">Age (years):</label>
+      <input type="number" id="cdAge" placeholder="e.g. 25" required min="1" step="any" />
+
+      <label for="cdGender">Gender:</label>
+      <select id="cdGender" required>
+        <!-- Dropdown to select gender -->
+        <option value="" disabled selected>Select gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="cdActivity">Activity Level:</label>
+      <select id="cdActivity" required>
+        <!-- Dropdown to select physical activity level -->
+        <option value="" disabled selected>Select activity level</option>
+        <option value="1.2">Sedentary (little or no exercise)</option>
+        <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+        <option value="1.55">Moderately active (moderate exercise 3-5 days/week)</option>
+        <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+        <option value="1.9">Super active (very hard exercise & physical job)</option>
+      </select>
+
+      <label for="cdDeficit">Calorie Deficit (kcal):</label>
+      <input type="number" id="cdDeficit" placeholder="e.g. 500" required min="0" step="any" />
+      <!-- Input for how many calories to reduce per day -->
+
+      <button type="submit">Calculate Calories Needed</button>
+      <!-- Button to calculate and submit calorie needs -->
+
+      <div class="result" id="calorieDeficitResult"></div>
+      <!-- Area to display calorie deficit result -->
+    </form>
+
+    <!-- Calories Surplus Form -->
+    <form id="calorieSurplusForm">
+      <!-- Form to calculate daily calories for gaining weight -->
+
+      <label for="csWeight">Weight (kg):</label>
+      <input type="number" id="csWeight" placeholder="e.g. 70" required min="1" step="any" />
+
+      <label for="csHeight">Height (cm):</label>
+      <input type="number" id="csHeight" placeholder="e.g. 175" required min="1" step="any" />
+
+      <label for="csAge">Age (years):</label>
+      <input type="number" id="csAge" placeholder="e.g. 25" required min="1" step="any" />
+
+      <label for="csGender">Gender:</label>
+      <select id="csGender" required>
+        <option value="" disabled selected>Select gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="csActivity">Activity Level:</label>
+      <select id="csActivity" required>
+        <option value="" disabled selected>Select activity level</option>
+        <option value="1.2">Sedentary (little or no exercise)</option>
+        <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+        <option value="1.55">Moderately active (moderate exercise 3-5 days/week)</option>
+        <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+        <option value="1.9">Super active (very hard exercise & physical job)</option>
+      </select>
+
+      <label for="csSurplus">Calorie Surplus (kcal):</label>
+      <input type="number" id="csSurplus" placeholder="e.g. 500" required min="0" step="any" />
+      <!-- Input for how many extra calories to consume per day -->
+
+      <button type="submit">Calculate Calories Needed</button>
+      <!-- Button to calculate and submit surplus calorie needs -->
+
+      <div class="result" id="calorieSurplusResult"></div>
+      <!-- Area to display calorie surplus result -->
+    </form>
+
+  </div>
+  <!-- End of main container -->
+
+  <script src="script.js"></script>
+  <!-- JavaScript file to handle interaction and calculations -->
+</body>
+</html>

@@ -1,0 +1,164 @@
+body {
+  /* Sets base font, background color, removes default margin/padding,
+     centers content horizontally with flexbox, aligns items at the top,
+     and ensures full viewport height with minimum height. */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  /* Styles the main content box with padding, margin from top, rounded corners,
+     white background, centered text, a soft shadow, and fixed width. */
+  background: white;
+  margin-top: 50px;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 400px;
+  text-align: center;
+}
+
+h1 {
+  /* Styles the heading with bottom spacing and a darker color. */
+  margin-bottom: 25px;
+  color: #2c3e50;
+}
+
+.button-group {
+  /* Makes a horizontal layout of buttons spaced out evenly. */
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.calc-btn {
+  /* Styles calculator buttons with padding, spacing, bold text,
+     background color, rounded corners, and smooth hover effect. */
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px 12px;
+  background: #ae2727;
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.calc-btn:hover {
+  /* Changes background color when hovering. */
+  background: #912121;
+}
+
+.calc-btn.active {
+  /* Darker background for the active button state. */
+  background: #531414;
+}
+
+.unit-toggle {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.unit-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: #ae2727;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+  color: white;
+}
+
+.unit-btn:hover {
+  background: #912121;
+}
+
+.unit-btn.active {
+  background: #531414;
+}
+
+label {
+  /* Styles form labels with spacing, bold text, and left alignment. */
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+input[type="number"], select {
+  /* Styles input fields and dropdowns with full width,
+     padding, border styling, rounded corners, and smooth focus transition. */
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus, select:focus {
+  /* Changes border color when an input or select is focused. */
+  border-color: #ae2727;
+  outline: none;
+}
+
+button[type="submit"] {
+  /* Styles the submit button with full width, padding, colors,
+     bold font, rounded corners, and hover effect. */
+  margin-top: 25px;
+  background: #ae2727;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+button[type="submit"]:hover {
+  /* Changes submit button color on hover. */
+  background: #912121;
+}
+
+.result {
+  /* Styles the result text with margin and larger bold font. */
+  margin-top: 30px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.bmi-category {
+  /* Styles category text (like "Underweight", "Normal", etc.)
+     below the result with slight spacing and lighter font color. */
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #555;
+}
+
+form {
+  /* Hides form elements by default and aligns text to the left. */
+  display: none;
+  text-align: left;
+}
+
+form.active {
+  /* Displays the form when it has the 'active' class. */
+  display: block;
+}
